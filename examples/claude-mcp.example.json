@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "scrapeless": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "scrapeless-mcp-server"
+      ],
+      "env": {
+        "SCRAPELESS_API_KEY": "YOUR_SCRAPELESS_API_KEY"
+      }
+    }
+  }
+}

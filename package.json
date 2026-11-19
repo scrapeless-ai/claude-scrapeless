@@ -1,0 +1,18 @@
+{
+  "name": "claude-scrapeless",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Read a webpage as Markdown from Claude Code CLI with Scrapeless.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "cli-version": "scrapeless --version",
+    "auth-status": "scrapeless auth status",
+    "read-page": "scrapeless unlock https://www.scrapeless.com/en --type markdown --output page.md"
+  },
+  "dependencies": {
+    "scrapeless": "0.1.1"
+  }
+}
