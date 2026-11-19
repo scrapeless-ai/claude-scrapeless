@@ -158,6 +158,9 @@ For CLI arguments, run `npm exec -- scrapeless <command> --help`, replacing `<co
 
 ## Learn more
 
+- Companion tutorials on Feishu (document access required)
+  - [Claude Desktop setup guide](https://vei5obrkxv.feishu.cn/wiki/RiHkwGtqfixzUOkaAR7cXMomnGb)
+  - [Claude Code CLI setup guide](https://vei5obrkxv.feishu.cn/wiki/FCEEwftjEiSFz1kGQv2c16zGnHg)
 - [MCP tools by product](https://docs.scrapeless.com/en/docs/developer-tools/scrapeless-mcp/tools-by-product/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme)
 - [Scrapeless CLI reference](https://docs.scrapeless.com/en/docs/developer-tools/cli/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme)
 
