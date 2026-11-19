@@ -15,16 +15,18 @@ Read a webpage in Claude Desktop with Scrapeless MCP, or save its Markdown to a 
   <a href="https://www.linkedin.com/company/scrapeless/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=claude-scrapeless&amp;utm_content=repository-readme"><img src="assets/linkedin.png" alt="Scrapeless on LinkedIn" width="190" height="28" /></a>
 </p>
 
-| Start here | Connection | First result |
-| --- | --- | --- |
-| [Claude Desktop](#desktop) | MCP over local stdio | A tool response with text from the requested URL |
-| [Claude Code CLI](#terminal) | Project-local Scrapeless CLI | A Markdown file you can inspect and reuse |
+[Desktop](#desktop) · [Terminal](#terminal) · [Troubleshooting](#troubleshooting)
 
-Sign in to your Claude client. In the [Scrapeless dashboard](https://app.scrapeless.com/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme), open **Settings → API Key Management** and copy or create a key for an account with Web Unlocker access and credits. Keep the key in a private file outside this checkout.
+| Client | Choose a setup method | First result |
+| --- | --- | --- |
+| Claude Desktop (local stdio MCP) | [Setup prompt](guides/setup-prompts.md#desktop) or [manual configuration](#desktop) | Page text in chat |
+| Claude Code CLI | [Setup prompt for the global CLI](guides/setup-prompts.md#terminal) or [manual project-local installation](#terminal) | A Markdown file in your working directory |
+
+Sign in to your Claude client. In the [Scrapeless dashboard](https://app.scrapeless.com/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme), open **Settings → API Key Management** and copy or create a key for an account with Web Unlocker access and credits. For the setup prompts or CLI environment steps, save only the key in a private file named `scrapeless-key.txt` in your home directory.
 
 ## Desktop
 
-Install and sign in to [Claude Desktop](https://claude.com/download). Install Node.js 22 or later with npm and npx on the computer running the desktop app. The app launches `npx -y scrapeless-mcp-server` and downloads the package on first use. Choose the [guided setup prompt](guides/setup-prompts.md#desktop) or configure the server manually:
+Install and sign in to [Claude Desktop](https://claude.com/download). Install Node.js 22 or later with npm and npx on the computer running the desktop app. The app launches `npx -y scrapeless-mcp-server` and downloads the package on first use. To configure MCP manually:
 
 1. Open **Settings → Developer → Edit Config** in Claude Desktop. On macOS the file is usually `~/Library/Application Support/Claude/claude_desktop_config.json`. On Windows it is `%APPDATA%\Claude\claude_desktop_config.json`.
 2. Merge the Scrapeless entry from [the example](examples/claude-mcp.example.json) into your private configuration. Replace `YOUR_SCRAPELESS_API_KEY` there and preserve your other settings.
@@ -73,7 +75,9 @@ The example pins Scrapeless CLI 0.1.1. It runs from this checkout through npm. T
 
 ### Authenticate the CLI
 
-Save the key as `scrapeless-key.txt` in your home directory. In the terminal you will use to start Claude Code CLI, choose the block for your shell. If you already configured the Scrapeless CLI, you can start with `npm run auth-status`.
+The CLI checks credentials in this order: the saved CLI key, `SCRAPELESS_API_TOKEN`, then `SCRAPELESS_API_KEY`. Run `npm exec -- scrapeless config path` to locate the active configuration.
+
+To use your saved key, run `npm run auth-status`. To use `scrapeless-key.txt` from your home directory, make sure there is no saved CLI key and `SCRAPELESS_API_TOKEN` is unset. Use the block for your shell in the terminal where you will start Claude Code CLI.
 
 **macOS or Linux (Bash/Zsh)**
 
@@ -89,7 +93,7 @@ $env:SCRAPELESS_API_KEY = (Get-Content -Raw -LiteralPath (Join-Path $HOME 'scrap
 npm run auth-status
 ```
 
-Look for `Account status: active`. Start `claude` from that same terminal and folder so it inherits the key. For a client-assisted global installation, use the alternative [terminal setup prompt](guides/setup-prompts.md#terminal).
+`Account status: active` confirms the account associated with the effective credential is active. Start `claude` in this same terminal and directory.
 
 ### Save and inspect a page
 
@@ -100,10 +104,10 @@ Run npm run read-page in this checkout. If the command succeeds, open page.md
 and quote one short heading from the saved page. If it fails, report the error.
 ```
 
-You can also run `npm run read-page` directly. The script invokes:
+To save the Scrapeless homepage from the terminal, run this in the cloned repository:
 
 ```sh
-scrapeless unlock https://www.scrapeless.com/en --type markdown --output page.md
+npm run read-page
 ```
 
 A successful run writes or replaces `page.md` in the checkout. Open it and compare its contents with the client's quote. The recorded Claude Code CLI run returned “The web infrastructure layer for AI”. The live page can change.
