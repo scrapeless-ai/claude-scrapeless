@@ -164,6 +164,20 @@ For CLI arguments, run `npm exec -- scrapeless <command> --help`, replacing `<co
 - [MCP tools by product](https://docs.scrapeless.com/en/docs/developer-tools/scrapeless-mcp/tools-by-product/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme)
 - [Scrapeless CLI reference](https://docs.scrapeless.com/en/docs/developer-tools/cli/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme)
 
+## Blog example: Compare headphone offers with Claude Code and Scrapeless
+
+A Google Shopping card showed black Sony WH-1000XM5 headphones for $99. An Amazon search result showed the same model and color for $199.95. In the blog, we used Scrapeless from the Claude Code terminal to check what those prices meant. The condition field showed that the $99 eBay offer was pre-owned. The $199.95 offer matched the model and color, but its product detail response returned empty price and availability fields.
+
+Replay the comparison from the repository root with Python 3.9 or later. These commands read saved results and run offline without an API key.
+
+```sh
+cd examples/headphone-price-comparison
+python3 report.py shopping
+python3 report.py amazon
+```
+
+The [Google Shopping sample](examples/headphone-price-comparison/snapshot/shopping.json) shows the merchant and condition. The [Amazon search sample](examples/headphone-price-comparison/snapshot/amazon.json) shows the listed price and the Amazon Standard Identification Number (ASIN), which you can match to the [product detail sample](examples/headphone-price-comparison/snapshot/detail.json). The files contain selected offers and fields from the recorded run.
+
 ## Contact us
 
 For setup issues, open an issue in this repository with the client, operating system, command and sanitized error. For account questions, use the [Scrapeless dashboard](https://app.scrapeless.com/?utm_source=github&utm_medium=referral&utm_campaign=claude-scrapeless&utm_content=repository-readme).
